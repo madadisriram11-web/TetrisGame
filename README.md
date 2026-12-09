@@ -1,18 +1,24 @@
 # TetrisGame
 An LED matrix that lets you play Tetris
 
+I made this project because I really like Tetris. The game works by dropping blocks in different blocky shapes. When a horizontal row is full, the blocks in that row will be deleted. Don't reach the top of the level! Can you win?
 
 This project is a retro-style desktop Tetris game modeled after something like this:
 <img width="447" height="447" alt="image" src="https://github.com/user-attachments/assets/e9b16288-7ba6-4e57-9ef7-8327f383b03c" />
 
 This is the final product minus the components:
 <img width="572" height="658" alt="Screenshot 2026-11-01 144655" src="https://github.com/user-attachments/assets/91bbff8b-0752-42ac-b6c1-9567e87f7279" />
+(made in Onshape)
 
 Components:
 - MAX7129 - an LED matrix to show the pieces and display the game
 - Elegoo R3 - microcontroller to make the decisions
 - KY-023 - a joystick module to move around in the game
 - 3 buttons - Start/Pause, Stop, and Store
+
+Schematic:
+<img width="1320" height="891" alt="image" src="https://github.com/user-attachments/assets/e1a67416-1a79-4b0a-b8d7-8ab341836bfb" />
+
 
 | Parts | Cost | Link |
 | -- | -- | -- |
@@ -34,3 +40,5 @@ Components:
 | D10 | LED Matrix CS |
 | D12 | LED Matrix DIN |
 | SDA | LED Matrix CLK |
+
+To code, you will need to take the game logic of Tetris. Make blocks fall at an increasing speed. When a level is full with blocks, they need to delete that row. If the row reaches the top, stop the game.
