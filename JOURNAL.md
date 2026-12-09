@@ -6,7 +6,7 @@
 > [!NOTE]
 > This devlog is mirrored from [Half Life](https://halflife.hackclub.com) ([open the project](https://halflife.hackclub.com/projects/h8n6ivnin4jzzj0umpyt56v8)). Editing it here will not change the platform's copy, and the next sync overwrites this file.
 
-> An LED matrix that lets you play Tetris on it
+> An LED matrix that lets you play Tetris on it. It uses a MAX7219 LED matrix, a KY-023 joystick module, 3 12 mm buttons, and an Arduino at the core of it all.
 
 | Week | Tier | Hours logged | Entries |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ I watched a few beginner tutorials on KiCad, and this one made by the DigiKey co
 
 Then I needed to start entering my parts. Just like last week, I am using my Raspberry Pi, so I have to use the Raspberry Pi HAT library. I imported the file in no problem, but then I had to study up on the pin connections again. See, last week as well, I learned the pin connections, but I didn't really have experience working with the GPIO pins and what they do. After a while, I decided to prolong it (like usual), and start working on my components. I went to add to get my LED matrix, before coming to realize that they don't have the model I am using.
 
-This made me have to rewatch the video on creating new components from DigiKey again. The explanation was good, but I was half asleep and couldn't understand anything, so I had to watch it a few times before anything sank in.
+This made me have to rewatch the video on creating new components from DigiKey again. The explanation was good, but I was half asleep and couldn't understand anything, so I had to watch it a few times before anything sank in. 
 
 After this, I created my part, started wiring, and that is where I ended off today.
 
@@ -90,7 +90,7 @@ This shows that when the button is pushed down, the connections allow the curren
 
 ![image](https://halflife.hackclub-assets.com/sessions/wqTzuosjo4Cs9kmuI53ss6gj7yDmRmwn/7b3bce2d9cc6187f778708a587f0b7c58abe116b5054d38609298cea7ce55d9e.png)
 
-Once that was done, I had to make the joystick. The joystick is a KY-023. It was relatively simple to make because I have experience working with it from the robotic arm project. What I did was make it with 5 pins: GND, VCC, VRX, VRY, and SW. Confession: I did not know that the joysticks came with a built-in switch, so that means I could have gotten 1 less button. This doesn't affect me, though, because for the cost, it is cheaper to buy 10 than a single 1.
+Once that was done, I had to make the joystick. The joystick is a KY-023. It was relatively simple to make because I have experience working with it from the robotic arm project. What I did was make it with 5 pins: GND, VCC, VRX, VRY, and SW. Confession: I did not know that the joysticks came with a built-in switch, so that means I could have gotten 1 less button. This doesn't affect me, though, because for the cost, it is cheaper to buy 10 than a single 1. 
 
 ![image](https://halflife.hackclub-assets.com/sessions/wqTzuosjo4Cs9kmuI53ss6gj7yDmRmwn/c664bad694b00553049fd343163c660e08b4290a5af1fbc84bbaf721eb3cd3b1.png)
 
@@ -113,9 +113,9 @@ I had to look into something called "daisy-chaining". Daisy-chaining refers to w
 
 Now the kind of embarrassing section. So I might just be a bit dumb, but I thought that we were supposed to connect the button to power too, because I thought that stopping the game would have to pull the power. This was a very wrong assumption. I spent like 30 min scrambling around trying to find how to connect the buttons to power before I finally realized that it would just need to be connected to GPIO pins and work through the code. Splendid.
 
-After this, I worked on GPIO pins. This time, I started with buttons. For this, I needed to learn all of the Arduino pins special uses. This was much easier than learning the Raspberry Pi because the Raspberry Pi gives absolutely no labeling; the pins are close together, and online models kind of suck for it. The Arduino is much more self-explanatory.
+After this, I worked on GPIO pins. This time, I started with buttons. For this, I needed to learn all of the Arduino pins special uses. This was much easier than learning the Raspberry Pi because the Raspberry Pi gives absolutely no labeling; the pins are close together, and online models kind of suck for it. The Arduino is much more self-explanatory. 
 
-I found a few sources helping explain the difference between analog and digital pins. That was really the only confusion I had, but after I got it, it was pretty self-explanatory, with the VRX and VRY going to analog, and everything else to digital.
+I found a few sources helping explain the difference between analog and digital pins. That was really the only confusion I had, but after I got it, it was pretty self-explanatory, with the VRX and VRY going to analog, and everything else to digital. 
 
 I just routed everything together. Fun.
 
